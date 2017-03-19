@@ -89,7 +89,7 @@ As you can see, we now referenced our user forge by calling `forge(:user)`. Note
 
 Blacksmith comes with some handy set of tools. These live in `Blacksmith::Tooling` and currently consists of `make`, `make_list` and `forge`.
 
-#### Make
+#### make
 
 `make` is the number of most important tool of Blacksmith. It allows you to create the actual test objects:
 
@@ -108,5 +108,27 @@ You can even pass it a block, yielding the test object itself:
 ```ruby
 make forge.admin do |admin|
   admin.confirmed_at = Time.now
+end
+```
+
+#### make_list
+
+`make_list` is merely a thin wrapper around `make`. It allows you to create a collection of test objects, given by a number.
+
+```ruby
+make_list forge.admin, 2
+```
+
+You can override attributes on the fly:
+
+```ruby
+make_list forge.post, 2, published_at: Time.now
+```
+
+You can even pass it a block, yielding the collection of test objects:
+
+```ruby
+make_list forge.post, 2 do |posts|
+  posts.map(&:publish!)
 end
 ```
