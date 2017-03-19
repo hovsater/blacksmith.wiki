@@ -84,3 +84,29 @@ end
 ```
 
 As you can see, we now referenced our user forge by calling `forge(:user)`. Note that we didn't have to call `default` explicitly. `forge` does that for us if we don't tell it otherwise.
+
+### Tools
+
+Blacksmith comes with some handy set of tools. These live in `Blacksmith::Tooling` and currently consists of `make`, `make_list` and `forge`.
+
+#### Make
+
+`make` is the number of most important tool of Blacksmith. It allows you to create the actual test objects:
+
+```ruby
+make forge.admin
+```
+
+You can override attributes on the fly:
+
+```ruby
+make forge.admin, name: "Tyrion Lannister"
+```
+
+You can even pass it a block, yielding the test object itself:
+
+```ruby
+make forge.admin do |admin|
+  admin.confirmed_at = Time.now
+end
+```
