@@ -47,7 +47,7 @@ class TestUser < Minitest::Test
   end
 
   def test_full_name
-    user = make forge.default
+    user = make @forge.default
     assert_equal "Jon Snow", user.full_name
   end
 end
