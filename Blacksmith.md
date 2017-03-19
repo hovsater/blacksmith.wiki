@@ -132,3 +132,23 @@ make_list forge.post, 2 do |posts|
   posts.map(&:publish!)
 end
 ```
+
+#### forge
+
+`forge` allows you to reference a specific forge implicitly without worrying about class name or initialization. It becomes very handy as your arsenal of forges starts to grow.
+
+```ruby
+user = make forge(:user).default
+```
+
+In fact, we can even shorten this, since `forge` will call the `default` factory for us:
+
+```ruby
+user = make forge(:user)
+```
+
+It also support polymorphism by allowing you to specify a custom creator on the fly:
+
+```ruby
+user = make forge(:user, CustomerUser)
+```
