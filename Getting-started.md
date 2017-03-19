@@ -1,4 +1,4 @@
-# Getting Started
+# Getting started
 
 Blacksmith is an easy-to-use fixtures replacement that allows you to programatically define objects for testing and development purposes. It's an alternative to [factory_girl](https://github.com/thoughtbot/factory_girl).
 
