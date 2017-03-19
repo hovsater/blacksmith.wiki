@@ -1,9 +1,6 @@
-# Blacksmith
+# Getting Started
 
 Blacksmith is an easy-to-use fixtures replacement that allows you to programatically define objects for testing and development purposes. It's an alternative to [factory_girl](https://github.com/thoughtbot/factory_girl).
-
-
-## Getting started
 
 The easiest way to get started is by adding Blacksmith to your `Gemfile`.
 
@@ -17,7 +14,7 @@ If you're using [Ruby on Rails](https://rubyonrails.org/), you should be using `
 gem "blacksmith_rails", "~> 1.0"
 ```
 
-### Forges
+## Forges
 
 Forges are used to define your test objects. A forge is simply a class inheriting from `Blacksmith::Forge`. Following good testing practices they should be defined in either `test/forges` or `spec/forges` depending on your test framework.
 
@@ -85,11 +82,11 @@ end
 
 As you can see, we now referenced our user forge by calling `forge(:user)`. Note that we didn't have to call `default` explicitly. `forge` does that for us if we don't tell it otherwise.
 
-### Tools
+## Tools
 
 Blacksmith comes with some handy set of tools. These live in `Blacksmith::Tooling` and currently consists of `make`, `make_list` and `forge`.
 
-#### make
+### make
 
 `make` is the number of most important tool of Blacksmith. It allows you to create the actual test objects:
 
@@ -117,7 +114,7 @@ make UserForge.new(User) do |user|
 end
 ```
 
-#### make_list
+### make_list
 
 `make_list` is merely a thin wrapper around `make`. It allows you to create a collection of test objects, given by a number.
 
@@ -139,7 +136,7 @@ users = make_list UserForge.new(User), 2 do |users|
 end
 ```
 
-#### forge
+### forge
 
 `forge` allows you to reference a specific forge implicitly without worrying about class name or initialization. It becomes very handy as your arsenal of forges starts to grow.
 
