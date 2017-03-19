@@ -94,20 +94,26 @@ Blacksmith comes with some handy set of tools. These live in `Blacksmith::Toolin
 `make` is the number of most important tool of Blacksmith. It allows you to create the actual test objects:
 
 ```ruby
-make forge.admin
+user = make UserForge.new(User).default
+```
+
+In fact, we can even shorten this, since `make` will call the `default` factory for us:
+
+```ruby
+user = make UserForge.new(User)
 ```
 
 You can override attributes on the fly:
 
 ```ruby
-make forge.admin, name: "Tyrion Lannister"
+user = make UserForge.new(User), name: "Tyrion Lannister"
 ```
 
 You can even pass it a block, yielding the test object itself:
 
 ```ruby
-make forge.admin do |admin|
-  admin.confirmed_at = Time.now
+make UserForge.new(User) do |user|
+  user.confirmed_at = Time.now
 end
 ```
 
@@ -116,32 +122,26 @@ end
 `make_list` is merely a thin wrapper around `make`. It allows you to create a collection of test objects, given by a number.
 
 ```ruby
-make_list forge.admin, 2
+users = make_list UserForge.new(User), 2
 ```
 
 You can override attributes on the fly:
 
 ```ruby
-make_list forge.post, 2, published_at: Time.now
+users = make_list UserForge.new(User), 2, confirmed_at: Time.now
 ```
 
 You can even pass it a block, yielding the collection of test objects:
 
 ```ruby
-make_list forge.post, 2 do |posts|
-  posts.map(&:publish!)
+users = make_list UserForge.new(User), 2 do |users|
+  users.map(&:confirm!)
 end
 ```
 
 #### forge
 
 `forge` allows you to reference a specific forge implicitly without worrying about class name or initialization. It becomes very handy as your arsenal of forges starts to grow.
-
-```ruby
-user = make forge(:user).default
-```
-
-In fact, we can even shorten this, since `forge` will call the `default` factory for us:
 
 ```ruby
 user = make forge(:user)
