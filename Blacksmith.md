@@ -1,0 +1,86 @@
+# Blacksmith
+
+Blacksmith is an easy-to-use fixtures replacement that allows you to programatically define objects for testing and development purposes. It's an alternative to [factory_girl](https://github.com/thoughtbot/factory_girl).
+
+
+## Getting started
+
+The easiest way to get started is by adding Blacksmith to your `Gemfile`.
+
+```
+gem "blacksmith", "~> 1.0"
+```
+
+If you're using [Ruby on Rails](https://rubyonrails.org/), you should be using `blacksmith_rails` instead.
+
+```
+gem "blacksmith_rails", "~> 1.0"
+```
+
+### Forges
+
+Forges are used to define your test objects. A forge is simply a class inheriting from `Blacksmith::Forge`. Following good testing practices they should be defined in either `test/forges` or `spec/forges` depending on your test framework.
+
+Let's define a forge for our imaginary `User` class.
+
+```ruby
+class UserForge < Blacksmith::Forge
+  def default
+    forgeable do |user|
+      user.name = "Jon Snow"
+      user.email_address = "jon.snow@example.com"
+    end
+  end
+end
+```
+
+This is the basic structure of a forge. Methods in the class describe your test objects and you're free to create as many of these as you like. `default` is, as you can imagine, the default test object for the given forge.
+
+Let's try it out in a test.
+
+```ruby
+class TestUser < Minitest::Test
+  include Blacksmith::Tooling
+
+  def setup
+    @forge = UserForge.new(User)
+  end
+
+  def test_full_name
+    user = make forge.default
+    assert_equal "Jon Snow", user.full_name
+  end
+end
+```
+
+We can simplify this further. In `setup` we initialized our user forge by doing `UserForge.new(User)`. By setting a default creator for our forge, we can skip this step entirely.
+
+```ruby
+class UserForge < Blacksmith::Forge
+  def initialize(creator = User)
+    super(creator)
+  end
+    
+  def default
+    forgeable do |user|
+      user.name = "Jon Snow"
+      user.email_address = "jon.snow@example.com"
+    end
+  end
+end
+```
+
+Let's also make use of the `forge` helper from `Blacksmith::Tooling`. Our test can now be rewritten as follows.
+
+```ruby
+class TestUser < Minitest::Test
+  include Blacksmith::Tooling
+
+  def test_full_name
+    user = make forge(:user)
+    assert_equal "Jon Snow", user.full_name
+  end
+end
+```
+
+As you can see, we now referenced our user forge by calling `forge(:user)`. Note that we didn't have to call `default` explicitly. `forge` does that for us if we don't tell it otherwise.
