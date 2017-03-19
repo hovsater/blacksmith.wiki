@@ -142,7 +142,7 @@ end
 user = make forge(:user)
 ```
 
-It also support polymorphism by allowing you to specify a custom creator on the fly:
+It also supports polymorphism by allowing you to specify a custom creator on the fly:
 
 ```ruby
 user = make forge(:user, CustomerUser)
